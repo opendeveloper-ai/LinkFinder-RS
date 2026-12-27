@@ -529,7 +529,7 @@ mod tests {
                         .to_string(),
                 )
             } else {
-                std::thread::sleep(Duration::from_millis(120));
+                std::thread::sleep(Duration::from_millis(250));
                 if request.starts_with("GET /page/scripts/relative.js ") {
                     (200, "let a='/api?x=1&y=2';".to_string())
                 } else {
@@ -539,7 +539,13 @@ mod tests {
             }
         });
         let url = Url::parse(&format!("{base}/page/index.html")).unwrap();
-        let inputs = process_url_input(&client_with_cookie(), &url, true).unwrap();
+        let fetch_pool = rayon::ThreadPoolBuilder::new()
+            .num_threads(2)
+            .build()
+            .unwrap();
+        let inputs = fetch_pool
+            .install(|| process_url_input(&client_with_cookie(), &url, true))
+            .unwrap();
         let (requests, maximum_parallel) = server.join().unwrap();
         assert_eq!(requests.len(), 3);
         assert!(requests

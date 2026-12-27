@@ -111,6 +111,7 @@ ENV/
 
 # Generated HTML files
 *.html
+!src/template.html
 
 # .DS_Store
 .DS_Store

@@ -108,11 +108,11 @@ The command was checked against the release executable. The supplied social prev
 
 | Platform | Status |
 | --- | --- |
-| Windows x64 (`x86_64-pc-windows-msvc`) | Locally built and tested on Windows 11 x64; hosted CI verification is pending. |
-| Linux x64 (`x86_64-unknown-linux-gnu`) | CI verification pending. |
-| Linux ARM64 (`aarch64-unknown-linux-gnu`) | CI verification pending. |
-| macOS Intel (`x86_64-apple-darwin`) | CI verification pending. |
-| macOS Apple Silicon (`aarch64-apple-darwin`) | CI verification pending. |
+| Windows x64 (`x86_64-pc-windows-msvc`) | Locally tested on Windows 11 x64; [hosted CI passed](https://github.com/opendeveloper-ai/LinkFinder-RS/actions/runs/52125245878). |
+| Linux x64 (`x86_64-unknown-linux-gnu`) | [Hosted CI passed](https://github.com/opendeveloper-ai/LinkFinder-RS/actions/runs/52125245878). |
+| Linux ARM64 (`aarch64-unknown-linux-gnu`) | [Hosted CI passed](https://github.com/opendeveloper-ai/LinkFinder-RS/actions/runs/52125245878). |
+| macOS Intel (`x86_64-apple-darwin`) | [Hosted CI passed](https://github.com/opendeveloper-ai/LinkFinder-RS/actions/runs/52125245878). |
+| macOS Apple Silicon (`aarch64-apple-darwin`) | Pending runner assignment; initial job was cancelled while queued and a rerun is queued. |
 
 The [CI workflow](https://github.com/opendeveloper-ai/LinkFinder-RS/actions/workflows/ci.yml) builds, tests, and smoke-tests each native target. A platform is marked CI-verified only after its GitHub Actions job succeeds. No release binaries are available until a tagged draft release has been reviewed and published.
 

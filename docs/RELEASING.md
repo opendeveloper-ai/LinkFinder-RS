@@ -24,11 +24,11 @@ LinkFinder-RS uses GitHub Actions for five native builds. Pushing a `v*.*.*` tag
 
 | Runner | Target | Archive | Verification status |
 | --- | --- | --- | --- |
-| `windows-2025` | `x86_64-pc-windows-msvc` | `linkfinder-rs-VERSION-x86_64-pc-windows-msvc.zip` | Local Windows 11 x64 check passed; hosted CI pending |
-| `ubuntu-24.04` | `x86_64-unknown-linux-gnu` | `linkfinder-rs-VERSION-x86_64-unknown-linux-gnu.tar.gz` | Pending first successful CI run |
-| `ubuntu-24.04-arm` | `aarch64-unknown-linux-gnu` | `linkfinder-rs-VERSION-aarch64-unknown-linux-gnu.tar.gz` | Pending first successful CI run |
-| `macos-15-intel` | `x86_64-apple-darwin` | `linkfinder-rs-VERSION-x86_64-apple-darwin.tar.gz` | Pending first successful CI run |
-| `macos-15` | `aarch64-apple-darwin` | `linkfinder-rs-VERSION-aarch64-apple-darwin.tar.gz` | Pending first successful CI run |
+| `windows-2025` | `x86_64-pc-windows-msvc` | `linkfinder-rs-VERSION-x86_64-pc-windows-msvc.zip` | Local check and [hosted CI passed](https://github.com/opendeveloper-ai/LinkFinder-RS/actions/runs/52125245878) |
+| `ubuntu-24.04` | `x86_64-unknown-linux-gnu` | `linkfinder-rs-VERSION-x86_64-unknown-linux-gnu.tar.gz` | [Hosted CI passed](https://github.com/opendeveloper-ai/LinkFinder-RS/actions/runs/52125245878) |
+| `ubuntu-24.04-arm` | `aarch64-unknown-linux-gnu` | `linkfinder-rs-VERSION-aarch64-unknown-linux-gnu.tar.gz` | [Hosted CI passed](https://github.com/opendeveloper-ai/LinkFinder-RS/actions/runs/52125245878) |
+| `macos-15-intel` | `x86_64-apple-darwin` | `linkfinder-rs-VERSION-x86_64-apple-darwin.tar.gz` | [Hosted CI passed](https://github.com/opendeveloper-ai/LinkFinder-RS/actions/runs/52125245878) |
+| `macos-15` | `aarch64-apple-darwin` | `linkfinder-rs-VERSION-aarch64-apple-darwin.tar.gz` | Pending runner assignment; initial job cancelled in queue, rerun queued |
 
 Linux archives are dynamically linked against glibc from Ubuntu 24.04. A binary may not run on a Linux distribution with an older glibc; build from source there if needed. macOS builds use the deployment target provided by the native GitHub-hosted runner and are not cross-compiled.
 

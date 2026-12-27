@@ -1,6 +1,6 @@
 # Releasing
 
-LinkFinder-RS uses GitHub Actions for five native builds. Pushing a `v*.*.*` tag starts tests and packaging, then creates a **draft** GitHub Release with the archives and checksums. The workflow never publishes the release. A maintainer must review the draft and publish it manually.
+LinkFinder-RS uses GitHub Actions for five native builds. Pushing a `v*.*.*` tag starts tests and packaging, then creates a **draft** GitHub Release with the archives and checksums. The workflow never publishes the release. A maintainer must review the draft and publish it manually. **No public release binaries are available yet.**
 
 ## Before preparing a release
 
@@ -24,11 +24,11 @@ LinkFinder-RS uses GitHub Actions for five native builds. Pushing a `v*.*.*` tag
 
 | Runner | Target | Archive | Verification status |
 | --- | --- | --- | --- |
-| `windows-2025` | `x86_64-pc-windows-msvc` | `linkfinder-rs-VERSION-x86_64-pc-windows-msvc.zip` | Local check and [hosted CI passed](https://github.com/opendeveloper-ai/LinkFinder-RS/actions/runs/52125245878) |
-| `ubuntu-24.04` | `x86_64-unknown-linux-gnu` | `linkfinder-rs-VERSION-x86_64-unknown-linux-gnu.tar.gz` | [Hosted CI passed](https://github.com/opendeveloper-ai/LinkFinder-RS/actions/runs/52125245878) |
-| `ubuntu-24.04-arm` | `aarch64-unknown-linux-gnu` | `linkfinder-rs-VERSION-aarch64-unknown-linux-gnu.tar.gz` | [Hosted CI passed](https://github.com/opendeveloper-ai/LinkFinder-RS/actions/runs/52125245878) |
-| `macos-15-intel` | `x86_64-apple-darwin` | `linkfinder-rs-VERSION-x86_64-apple-darwin.tar.gz` | [Hosted CI passed](https://github.com/opendeveloper-ai/LinkFinder-RS/actions/runs/52125245878) |
-| `macos-15` | `aarch64-apple-darwin` | `linkfinder-rs-VERSION-aarch64-apple-darwin.tar.gz` | Pending runner assignment; initial job cancelled in queue, rerun queued |
+| `windows-2025` | `x86_64-pc-windows-msvc` | `linkfinder-rs-VERSION-x86_64-pc-windows-msvc.zip` | Local check and [hosted CI passed](https://github.com/opendeveloper-ai/LinkFinder-RS/actions/runs/52129132561) |
+| `ubuntu-24.04` | `x86_64-unknown-linux-gnu` | `linkfinder-rs-VERSION-x86_64-unknown-linux-gnu.tar.gz` | [Hosted CI passed](https://github.com/opendeveloper-ai/LinkFinder-RS/actions/runs/52129132561) |
+| `ubuntu-24.04-arm` | `aarch64-unknown-linux-gnu` | `linkfinder-rs-VERSION-aarch64-unknown-linux-gnu.tar.gz` | [Hosted CI passed](https://github.com/opendeveloper-ai/LinkFinder-RS/actions/runs/52129132561) |
+| `macos-15-intel` | `x86_64-apple-darwin` | `linkfinder-rs-VERSION-x86_64-apple-darwin.tar.gz` | [Hosted CI passed](https://github.com/opendeveloper-ai/LinkFinder-RS/actions/runs/52129132561) |
+| `macos-15` | `aarch64-apple-darwin` | `linkfinder-rs-VERSION-aarch64-apple-darwin.tar.gz` | [Hosted CI passed](https://github.com/opendeveloper-ai/LinkFinder-RS/actions/runs/52129132561) |
 
 Linux archives are dynamically linked against glibc from Ubuntu 24.04. A binary may not run on a Linux distribution with an older glibc; build from source there if needed. macOS builds use the deployment target provided by the native GitHub-hosted runner and are not cross-compiled.
 
@@ -48,12 +48,12 @@ Get-FileHash -Algorithm SHA256 .\linkfinder-rs-VERSION-x86_64-pc-windows-msvc.zi
 
 ## Draft review and publication
 
-The release workflow requires an existing pushed tag and a version matching `Cargo.toml`. All five matrix builds and tests must succeed. The publishing job verifies exactly five archives, writes a SHA-256 manifest, creates GitHub artifact provenance attestations, and uses GitHub CLI to create a draft with generated release notes. It does not create tags or publish releases. Review archive contents, checksum manifest, notes, and attestations in GitHub, then publish the draft manually. Do not mark it latest until the release is ready.
+The release workflow requires an existing pushed tag and a version matching `Cargo.toml`. All five matrix builds and tests must succeed. The publishing job verifies exactly five archives, writes a SHA-256 manifest, creates GitHub artifact provenance attestations, and uses GitHub CLI to create a draft with generated release notes. It does not create tags or publish releases. No public release binaries are available until a maintainer reviews and manually publishes a draft. Do not mark it latest until the release is ready.
 
 ## GitHub setup and CI status
 
 - CI workflow: [`.github/workflows/ci.yml`](../.github/workflows/ci.yml), triggered by pushes and pull requests to `main`, or manually.
 - Release workflow: [`.github/workflows/release.yml`](../.github/workflows/release.yml), triggered only by matching version tags.
 - The README CI badge is active. Latest-release and download badges remain inactive until a real release is published.
-- The platform table above records local checks separately from pending hosted CI results. Do not claim hosted verification until the corresponding jobs complete successfully.
+- The platform table above records hosted CI verification. All five targets passed in [run 52129132561](https://github.com/opendeveloper-ai/LinkFinder-RS/actions/runs/52129132561).
 - Configure the repository social preview from `assets/social-preview.jpg` in **Settings → General → Social preview**.

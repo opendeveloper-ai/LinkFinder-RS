@@ -108,13 +108,13 @@ The command was checked against the release executable. The supplied social prev
 
 | Platform | Status |
 | --- | --- |
-| Windows x64 (`x86_64-pc-windows-msvc`) | Locally tested on Windows 11 x64; [hosted CI passed](https://github.com/opendeveloper-ai/LinkFinder-RS/actions/runs/52125245878). |
-| Linux x64 (`x86_64-unknown-linux-gnu`) | [Hosted CI passed](https://github.com/opendeveloper-ai/LinkFinder-RS/actions/runs/52125245878). |
-| Linux ARM64 (`aarch64-unknown-linux-gnu`) | [Hosted CI passed](https://github.com/opendeveloper-ai/LinkFinder-RS/actions/runs/52125245878). |
-| macOS Intel (`x86_64-apple-darwin`) | [Hosted CI passed](https://github.com/opendeveloper-ai/LinkFinder-RS/actions/runs/52125245878). |
-| macOS Apple Silicon (`aarch64-apple-darwin`) | Pending runner assignment; initial job was cancelled while queued and a rerun is queued. |
+| Windows x64 (`x86_64-pc-windows-msvc`) | Locally tested on Windows 11 x64; [hosted CI passed](https://github.com/opendeveloper-ai/LinkFinder-RS/actions/runs/52129132561). |
+| Linux x64 (`x86_64-unknown-linux-gnu`) | [Hosted CI passed](https://github.com/opendeveloper-ai/LinkFinder-RS/actions/runs/52129132561). |
+| Linux ARM64 (`aarch64-unknown-linux-gnu`) | [Hosted CI passed](https://github.com/opendeveloper-ai/LinkFinder-RS/actions/runs/52129132561). |
+| macOS Intel (`x86_64-apple-darwin`) | [Hosted CI passed](https://github.com/opendeveloper-ai/LinkFinder-RS/actions/runs/52129132561). |
+| macOS Apple Silicon (`aarch64-apple-darwin`) | [Hosted CI passed](https://github.com/opendeveloper-ai/LinkFinder-RS/actions/runs/52129132561). |
 
-The [CI workflow](https://github.com/opendeveloper-ai/LinkFinder-RS/actions/workflows/ci.yml) builds, tests, and smoke-tests each native target. A platform is marked CI-verified only after its GitHub Actions job succeeds. No release binaries are available until a tagged draft release has been reviewed and published.
+The [CI workflow](https://github.com/opendeveloper-ai/LinkFinder-RS/actions/workflows/ci.yml) builds, tests, and smoke-tests each native target. All five targets passed in the linked run. **No public release binaries are available yet.** The tag-triggered release workflow creates a draft only; a maintainer must review and publish it before downloads are available.
 
 Release archives are named `linkfinder-rs-VERSION-TARGET.zip` on Windows and `linkfinder-rs-VERSION-TARGET.tar.gz` on Linux and macOS. Each release includes `SHA256SUMS.txt`; verify downloads with `sha256sum -c SHA256SUMS.txt` on Linux/macOS, or `Get-FileHash -Algorithm SHA256 <archive>` in PowerShell and compare the result with its entry in the manifest. Linux binaries target glibc and may not run on systems with an older glibc than the Ubuntu 24.04 build environment. See [release and platform details](docs/RELEASING.md).
 

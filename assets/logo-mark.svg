@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
+  <title id="title">LinkFinder-RS mark</title>
+  <desc id="desc">A cyan magnifying glass framing code brackets and a discovery point.</desc>
+  <rect width="160" height="160" rx="34" fill="#071A2B"/>
+  <circle cx="68" cy="65" r="43" fill="none" stroke="#19D3F2" stroke-width="9"/>
+  <path d="M99 97l34 34" fill="none" stroke="#19D3F2" stroke-width="13" stroke-linecap="round"/>
+  <path d="M59 48L43 65l16 17M77 48l16 17-16 17M71 43l-8 44" fill="none" stroke="#F4F8FC" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="107" cy="28" r="6" fill="#19D3F2"/>
+</svg>

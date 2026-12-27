@@ -1,0 +1,65 @@
+name: Bug report
+description: Report a reproducible LinkFinder-RS problem
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Report only sanitized, authorized material. Remove cookies, tokens,
+        private URLs, and customer JavaScript before submitting.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the observed behavior.
+      placeholder: The command exits with an error when scanning...
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction steps
+      description: Include a minimal sanitized input and exact command.
+      placeholder: |
+        1. Create a small JavaScript file containing...
+        2. Run `linkfinder --input ...`
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior and error output
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Windows
+        - Ubuntu/Linux
+        - macOS
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: LinkFinder-RS and Rust versions
+      description: Include `linkfinder --version` and `rustc --version` when available.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Add relevant sanitized logs or screenshots. Do not include secrets.

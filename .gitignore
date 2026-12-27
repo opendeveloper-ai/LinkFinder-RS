@@ -66,7 +66,7 @@ instance/
 docs/_build/
 
 # PyBuilder
-target/
+/target/
 
 # Jupyter Notebook
 .ipynb_checkpoints
@@ -82,9 +82,18 @@ celerybeat-schedule
 
 # dotenv
 .env
+.env.*
+!.env.example
+
+# Local credentials and private key material
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
 
 # virtualenv
-.venv
+.venv/
 venv/
 ENV/
 
@@ -108,3 +117,20 @@ ENV/
 
 # PyCharm's configuration files
 .idea/
+.vscode/
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.swp
+*.swo
+*~
+
+# Operating-system and temporary files
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*.tmp
+*.temp
+*.bak

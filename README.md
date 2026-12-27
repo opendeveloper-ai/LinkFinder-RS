@@ -10,14 +10,17 @@
   <img alt="Benchmark parity verified for 15 workloads" src="https://img.shields.io/badge/benchmark%20parity-15%20workloads%20verified-brightgreen.svg">
 </p>
 
-<p align="center"><sub>GitHub Stars is live. CI, release, and download badges remain inactive until L3 workflows and releases are configured.</sub></p>
+<p align="center"><sub>Release and download badges will be activated when a release is available.</sub></p>
 
 <p align="center">
   <a href="https://github.com/opendeveloper-ai/LinkFinder-RS/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/opendeveloper-ai/LinkFinder-RS"></a>
 </p>
 
-<!-- CI and release badges stay inactive until L3 workflows and releases are configured.
-[![CI](https://img.shields.io/github/actions/workflow/status/opendeveloper-ai/LinkFinder-RS/ci.yml?branch=main)](https://github.com/opendeveloper-ai/LinkFinder-RS/actions/workflows/ci.yml)
+<p align="center">
+  <a href="https://github.com/opendeveloper-ai/LinkFinder-RS/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/opendeveloper-ai/LinkFinder-RS/actions/workflows/ci.yml/badge.svg"></a>
+</p>
+
+<!-- Activate after the first non-draft release.
 [![Latest release](https://img.shields.io/github/v/release/opendeveloper-ai/LinkFinder-RS)](https://github.com/opendeveloper-ai/LinkFinder-RS/releases/latest)
 [![Release downloads](https://img.shields.io/github/downloads/opendeveloper-ai/LinkFinder-RS/latest/total)](https://github.com/opendeveloper-ai/LinkFinder-RS/releases/latest)
 -->
@@ -49,7 +52,7 @@ Install a Rust toolchain with Cargo, then build from this checkout:
 cargo build --release --locked
 ```
 
-On Windows, run `target\release\linkfinder.exe`; on Linux and macOS, the expected path is `target/release/linkfinder`. Linux and macOS instructions are provided, but those platform builds have not been verified for this project yet. See [installation details](docs/INSTALLATION.md).
+On Windows, run `target\release\linkfinder.exe`; on Linux and macOS, the expected path is `target/release/linkfinder`. See [installation details](docs/INSTALLATION.md) for source builds and [releases](https://github.com/opendeveloper-ai/LinkFinder-RS/releases) for platform archives when available.
 
 Scan a local JavaScript file and print endpoints:
 
@@ -105,11 +108,15 @@ The command was checked against the release executable. The supplied social prev
 
 | Platform | Status |
 | --- | --- |
-| Windows 11 x64 | Built and validated in this repository environment. |
-| Ubuntu/Linux | Source instructions provided; build not yet verified. |
-| macOS | Source instructions provided; build not yet verified. |
+| Windows x64 (`x86_64-pc-windows-msvc`) | Locally built and tested on Windows 11 x64; hosted CI verification is pending. |
+| Linux x64 (`x86_64-unknown-linux-gnu`) | CI verification pending. |
+| Linux ARM64 (`aarch64-unknown-linux-gnu`) | CI verification pending. |
+| macOS Intel (`x86_64-apple-darwin`) | CI verification pending. |
+| macOS Apple Silicon (`aarch64-apple-darwin`) | CI verification pending. |
 
-Rust and Cargo provide the intended cross-platform build path, but only the Windows environment listed above has been exercised. Do not interpret the platform instructions as published binary availability.
+The [CI workflow](https://github.com/opendeveloper-ai/LinkFinder-RS/actions/workflows/ci.yml) builds, tests, and smoke-tests each native target. A platform is marked CI-verified only after its GitHub Actions job succeeds. No release binaries are available until a tagged draft release has been reviewed and published.
+
+Release archives are named `linkfinder-rs-VERSION-TARGET.zip` on Windows and `linkfinder-rs-VERSION-TARGET.tar.gz` on Linux and macOS. Each release includes `SHA256SUMS.txt`; verify downloads with `sha256sum -c SHA256SUMS.txt` on Linux/macOS, or `Get-FileHash -Algorithm SHA256 <archive>` in PowerShell and compare the result with its entry in the manifest. Linux binaries target glibc and may not run on systems with an older glibc than the Ubuntu 24.04 build environment. See [release and platform details](docs/RELEASING.md).
 
 ## Benchmarks
 
@@ -164,4 +171,4 @@ This Rust implementation is based on the endpoint-discovery workflow and matchin
 
 ## Contributing and roadmap
 
-Bug reports, reproducible performance observations, and focused pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first. The next planned work is verified Linux and macOS builds, platform CI after runner verification, broader real-world parity corpora, and continued memory-safe large-input work. No CI workflow or public release is configured yet.
+Bug reports, reproducible performance observations, and focused pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first. The next planned work is confirming native CI results, broader real-world parity corpora, and continued memory-safe large-input work. Release binaries remain draft-only until reviewed and published by a maintainer.

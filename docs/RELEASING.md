@@ -1,12 +1,12 @@
 # Releasing
 
-This is a release checklist for a future maintainer. No release, tag, CI workflow, or publishing action has been performed for this documentation update.
+LinkFinder-RS uses GitHub Actions for five native builds. Pushing a `v*.*.*` tag starts tests and packaging, then creates a **draft** GitHub Release with the archives and checksums. The workflow never publishes the release. A maintainer must review the draft and publish it manually.
 
 ## Before preparing a release
 
 1. Confirm release access for the official [opendeveloper-ai/LinkFinder-RS repository](https://github.com/opendeveloper-ai/LinkFinder-RS). Keep its identity separate from the upstream Python repository.
-2. Check the working tree and review changes, including the original Python files and preserved benchmark artifacts.
-3. Run:
+2. Review changes, preserve the original Python files and historical benchmark artifacts, and confirm `Cargo.toml` and `Cargo.lock` agree.
+3. Run locally:
 
    ```sh
    cargo fmt --check
@@ -15,16 +15,45 @@ This is a release checklist for a future maintainer. No release, tag, CI workflo
    cargo build --release --offline
    ```
 
-4. Run the benchmark from a local Python virtual environment. Confirm parity and keep the baseline files unchanged.
-5. Verify builds and tests on each platform before marking that platform supported. The current verified platform is Windows 11 x64.
-6. Update `CHANGELOG.md` and the crate version in `Cargo.toml` for an approved release. Keep `Cargo.lock` committed and consistent.
-7. Review the license, attribution, security guidance, and release notes.
+4. Run the benchmark from a local Python virtual environment when benchmark inputs or implementation change. Confirm parity and keep the baseline files unchanged.
+5. Update `CHANGELOG.md` and the crate version in `Cargo.toml` for an approved release. Keep `Cargo.lock` committed and consistent.
+6. Review the license, attribution, security guidance, and release notes.
+7. Confirm all five CI jobs passed for the release commit before creating a version tag.
 
-## GitHub setup still required
+## Supported release targets
 
-- Add CI only after platform runners and commands are verified.
-- Enable GitHub Releases and configure the repository social preview from `assets/social-preview.jpg`.
-- Enable the CI and release badges after L3 workflows and releases are configured.
-- Decide whether release binaries, checksums, and provenance records will be provided.
+| Runner | Target | Archive | Verification status |
+| --- | --- | --- | --- |
+| `windows-2025` | `x86_64-pc-windows-msvc` | `linkfinder-rs-VERSION-x86_64-pc-windows-msvc.zip` | Local Windows 11 x64 check passed; hosted CI pending |
+| `ubuntu-24.04` | `x86_64-unknown-linux-gnu` | `linkfinder-rs-VERSION-x86_64-unknown-linux-gnu.tar.gz` | Pending first successful CI run |
+| `ubuntu-24.04-arm` | `aarch64-unknown-linux-gnu` | `linkfinder-rs-VERSION-aarch64-unknown-linux-gnu.tar.gz` | Pending first successful CI run |
+| `macos-15-intel` | `x86_64-apple-darwin` | `linkfinder-rs-VERSION-x86_64-apple-darwin.tar.gz` | Pending first successful CI run |
+| `macos-15` | `aarch64-apple-darwin` | `linkfinder-rs-VERSION-aarch64-apple-darwin.tar.gz` | Pending first successful CI run |
 
-Do not publish, push, tag, or create a release as part of this checklist without separate authorization.
+Linux archives are dynamically linked against glibc from Ubuntu 24.04. A binary may not run on a Linux distribution with an older glibc; build from source there if needed. macOS builds use the deployment target provided by the native GitHub-hosted runner and are not cross-compiled.
+
+## Download and verify
+
+After a maintainer publishes a reviewed release, download the archive matching your operating system and architecture plus `SHA256SUMS.txt` from the [Releases page](https://github.com/opendeveloper-ai/LinkFinder-RS/releases). On Linux and macOS, place both in the same directory and run:
+
+```sh
+sha256sum -c SHA256SUMS.txt
+```
+
+On Windows PowerShell, calculate the archive hash and compare it with the matching line in `SHA256SUMS.txt`:
+
+```powershell
+Get-FileHash -Algorithm SHA256 .\linkfinder-rs-VERSION-x86_64-pc-windows-msvc.zip
+```
+
+## Draft review and publication
+
+The release workflow requires an existing pushed tag and a version matching `Cargo.toml`. All five matrix builds and tests must succeed. The publishing job verifies exactly five archives, writes a SHA-256 manifest, creates GitHub artifact provenance attestations, and uses GitHub CLI to create a draft with generated release notes. It does not create tags or publish releases. Review archive contents, checksum manifest, notes, and attestations in GitHub, then publish the draft manually. Do not mark it latest until the release is ready.
+
+## GitHub setup and CI status
+
+- CI workflow: [`.github/workflows/ci.yml`](../.github/workflows/ci.yml), triggered by pushes and pull requests to `main`, or manually.
+- Release workflow: [`.github/workflows/release.yml`](../.github/workflows/release.yml), triggered only by matching version tags.
+- The README CI badge is active. Latest-release and download badges remain inactive until a real release is published.
+- The platform table above records local checks separately from pending hosted CI results. Do not claim hosted verification until the corresponding jobs complete successfully.
+- Configure the repository social preview from `assets/social-preview.jpg` in **Settings → General → Social preview**.

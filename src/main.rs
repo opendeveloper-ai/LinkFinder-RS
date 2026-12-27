@@ -47,7 +47,7 @@ fn add_endpoints(
 ) {
     for captures in pattern.captures_iter(content) {
         let value = captures.get(1).unwrap().as_str();
-        if filter.map_or(true, |r| r.is_match(value)) && !found.contains(value) {
+        if filter.is_none_or(|r| r.is_match(value)) && !found.contains(value) {
             found.insert(value.to_owned());
         }
     }

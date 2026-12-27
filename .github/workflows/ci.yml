@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.platform }} (${{ matrix.target }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: Windows x64
+            runner: windows-2025
+            target: x86_64-pc-windows-msvc
+            os: windows
+          - platform: Linux x64
+            runner: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+            os: linux
+          - platform: Linux ARM64
+            runner: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-gnu
+            os: linux
+          - platform: macOS Intel
+            runner: macos-15-intel
+            target: x86_64-apple-darwin
+            os: macos
+          - platform: macOS Apple Silicon
+            runner: macos-15
+            target: aarch64-apple-darwin
+            os: macos
+
+    steps:
+      # actions/checkout v7.0.1 (official release, pinned to its commit)
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      # setup-rust-toolchain v2.0.1 (official release, pinned to its commit).
+      # The action installs stable Rust and enables Cargo caching by default.
+      - name: Install stable Rust, rustfmt, and clippy
+        uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30
+        with:
+          toolchain: stable
+          target: ${{ matrix.target }}
+          components: rustfmt, clippy
+
+      - name: Check formatting
+        run: cargo fmt --check
+
+      - name: Check
+        run: cargo check --locked --target ${{ matrix.target }}
+
+      - name: Test (including local HTTP integration tests)
+        run: cargo test --locked --target ${{ matrix.target }}
+
+      - name: Build release executable
+        run: cargo build --locked --release --target ${{ matrix.target }}
+
+      - name: Clippy
+        run: cargo clippy --locked --target ${{ matrix.target }} --all-targets -- -D warnings
+
+      - name: Smoke test executable (Windows)
+        if: matrix.os == 'windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $exe = "target/${{ matrix.target }}/release/linkfinder.exe"
+          & $exe --help | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw 'linkfinder --help failed' }
+          & $exe --version
+          if ($LASTEXITCODE -ne 0) { throw 'linkfinder --version failed' }
+
+      - name: Smoke test executable (Unix)
+        if: matrix.os != 'windows'
+        shell: bash
+        run: |
+          set -euo pipefail
+          exe="target/${{ matrix.target }}/release/linkfinder"
+          "$exe" --help >/dev/null
+          "$exe" --version
